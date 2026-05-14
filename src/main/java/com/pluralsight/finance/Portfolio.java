@@ -26,8 +26,20 @@ public class Portfolio {
         return value;
     }
 
-    /*public Valuable getMostValuable() {
+    public Valuable getMostValuable() {
+        if  (assets.isEmpty()) {
+            return null;
+        }
+        Valuable mostValuable = assets.get(0);
+        double highestValue = mostValuable.getValue();
 
-    }*/
-
+        for (Valuable asset : assets) {
+            double assetValue = asset.getValue();
+            if (assetValue > highestValue) {
+                highestValue = assetValue;
+                mostValuable = asset;
+            }
+        }
+        return mostValuable;
+    }
 }
